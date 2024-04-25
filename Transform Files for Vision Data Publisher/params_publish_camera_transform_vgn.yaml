@@ -1,0 +1,3 @@
+calibration_result_file: "transform_camera_2_ee_VGN.yaml"
+camera_link: "wrist_camera_link"
+ref_link: "panda_link8"

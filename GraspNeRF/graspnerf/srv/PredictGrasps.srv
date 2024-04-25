@@ -1,0 +1,5 @@
+sensor_msgs/Image[] rgb_images
+geometry_msgs/Pose[] transform_camera_2_ref
+sensor_msgs/CameraInfo[] camera_info
+---
+graspnerf/GraspConfig[] grasps

@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<launch>
+  <arg name="launch_rviz" default="true" />
+
+  <!-- Launch Panda controller -->
+  <include file="/home/skruelle/ws/robot_ws/src/franka_ros/franka_control/launch/franka_control.launch">
+    <arg name="robot_ip" value="172.16.0.2" />
+  </include>
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen" args="position_joint_trajectory_controller effort_joint_trajectory_controller"/>
+
+  <!-- Launch Boya's Camera Vision Data Generator -->
+  <node pkg="vision_data_generator" type="external_camera_manager_node.py" name="external_camera_manager_node" output="screen">
+    <rosparam command="load" file="$(find vision_data_generator)/config/params.yaml" subst_value="true"/>
+  </node>
+
+  <!-- Launch Boya's Camera Transform Publisher -->
+  <node name="publish_camera_transform_node" pkg="handeye_calibration" type="publish_camera_transform_node.py"
+    respawn="false" output="screen">
+    <rosparam command="load" file="$(find handeye_calibration)/config/params_publish_camera_transform_graspnerf.yaml" />
+  </node>
+
+  <!-- Launch MoveIt -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="to_panda" args="0 0 0 0 0 0  world panda_link0" />
+  <include file="$(find panda_moveit_config)/launch/move_group.launch">
+    <arg name="load_robot_description" value="false"/>
+  </include>
+
+  <!-- Broadcast task transform -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="task_frame_broadcaster" args="0.25 -0.15 -0.07 0.0 0.0 0.0 1.0 panda_link0 task" />
+
+  <!-- Load configuration -->
+  <rosparam command="load" file="$(find graspnerf)/cfg/hw/graspnerf_grasp.yaml" subst_value="true" />
+
+  <!-- Launch Nodes -->
+  <node pkg="graspnerf" type="graspnerf_server.py" name="graspnerf_server" />
+
+  <!-- Launch rviz -->
+  <node if="$(arg launch_rviz)" pkg="rviz" type="rviz" name="rviz" args="-d $(find graspnerf)/cfg/hw/graspnerf_grasp.rviz" />
+
+</launch>
