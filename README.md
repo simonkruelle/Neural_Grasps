@@ -17,6 +17,7 @@ The source code for both projects, GraspNeRF and VGN, is organized within respec
 - `VGN/` - Contains all files related to the VGN project.
 - `Additional Files/` - Contains additional scripts and images supplied for the project.
 - `Videos/` - Contains Videos of successful grasp attempts and error cases.
+- `Images/` - Contains Images of the robot setup and the transformation frames.
 - `Transform Files for Vision Data Publisher/` - Contains the Transform Files for the Vision Data Generator from Boya 
 
 ## Environment Setup
@@ -33,6 +34,8 @@ source /path/to/venv/bin/activate
 Install the required Python packages in the activated virtual environment:
 ```bash pip3 install -r requirements.txt```
 
+For specific versions of the required packages, check out the **venv_requirements.txt** file, which contains my working venv package versions.
+- [**venv_requirements**](venv_requirements.txt)
 
 ### Cloning the Vision Data Generator
 1. Clone the Vision Data Generator from Boya Zhang @zhang into your ROS workspace from the following repo: 
